@@ -6,19 +6,27 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "section_break_js8m"
+  "items",
+  "grand_total"
  ],
  "fields": [
   {
-   "fieldname": "section_break_js8m",
-   "fieldtype": "Section Break"
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Sales Order Demo"
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "Grand Total"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-08 15:29:32.488492",
- "modified_by": "Administrator",
+ "modified": "2026-12-22 10:51:10.230322",
+ "modified_by": "anshsheradiya@gmail.com",
  "module": "Custom App",
  "name": "Task 3 Demo",
  "owner": "Administrator",
