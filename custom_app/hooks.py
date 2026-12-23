@@ -267,3 +267,13 @@ fixtures = [
     "Custom Field"
 ]
 
+doc_events = {
+    "Lifecycle Event Demo": {
+        "validate": "custom_app.lifecycle_events.log_validate",
+        "before_save": "custom_app.lifecycle_events.log_before_save",
+        "before_submit": "custom_app.lifecycle_events.log_before_submit",
+        "on_submit": "custom_app.lifecycle_events.log_on_submit",
+        "before_cancel": "custom_app.lifecycle_events.log_before_cancel",
+        "on_cancel": "custom_app.lifecycle_events.log_on_cancel"
+    }
+}
