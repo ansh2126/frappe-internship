@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Students",
+  "enabled": 1,
+  "modified": "2026-12-26 11:26:09.622400",
+  "module": null,
+  "name": "Student Marks Validation",
+  "script": "// Child Table Row Validation\nfrappe.ui.form.on('Student Subject', {\n    custom_marks_obtained(frm, cdt, cdn) {\n        validate_subject_row(cdt, cdn);\n    },\n\n    custom_maximum_marks(frm, cdt, cdn) {\n        validate_subject_row(cdt, cdn);\n    }\n});\n\nfunction validate_subject_row(cdt, cdn) {\n    let row = locals[cdt][cdn];\n\n    let marks = Number(row.custom_marks_obtained || 0);\n    let max_marks = Number(row.custom_maximum_marks || 0);\n\n    if (marks < 0) {\n        frappe.model.set_value(cdt, cdn, 'custom_marks_obtained', 0);\n        frappe.msgprint(__('Marks Obtained cannot be negative.'));\n        return;\n    }\n\n    if (max_marks <= 0) {\n        frappe.msgprint(__('Maximum Marks must be greater than 0.'));\n        return;\n    }\n\n    if (marks > max_marks) {\n        frappe.msgprint(__('Marks Obtained cannot exceed Maximum Marks.'));\n    }\n}\n\n\n// Parent Form Validation\nfrappe.ui.form.on('Students', {\n    validate(frm) {\n        let subjects = frm.doc.subjects || [];\n\n        for (let row of subjects) {\n            let marks = Number(row.custom_marks_obtained || 0);\n            let max_marks = Number(row.custom_maximum_marks || 0);\n\n            if (marks < 0) {\n                frappe.throw(\n                    __('Row {0}: Marks Obtained cannot be negative.', [row.idx])\n                );\n            }\n\n            if (max_marks <= 0) {\n                frappe.throw(\n                    __('Row {0}: Maximum Marks must be greater than 0.', [row.idx])\n                );\n            }\n\n            if (marks > max_marks) {\n                frappe.throw(\n                    __('Row {0}: Marks Obtained cannot exceed Maximum Marks.', [row.idx])\n                );\n            }\n        }\n    }\n});",
+  "view": "Form"
+ }
+]

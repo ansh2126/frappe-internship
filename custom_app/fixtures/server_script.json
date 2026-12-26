@@ -1,0 +1,21 @@
+[
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2026-12-26 11:28:20.313249",
+  "module": null,
+  "name": "Students Marks Calculation",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Students",
+  "script": "total_marks = 0\nmaximum_marks = 0\n\nfor row in doc.get(\"subjects\") or []:\n\n    marks = frappe.utils.flt(row.custom_marks_obtained)\n    max_marks = frappe.utils.flt(row.custom_maximum_marks)\n\n    # Validate negative marks\n    if marks < 0:\n        frappe.throw(\n            f\"Row {row.idx}: Marks Obtained cannot be negative.\"\n        )\n\n    # Validate maximum marks\n    if max_marks <= 0:\n        frappe.throw(\n            f\"Row {row.idx}: Maximum Marks must be greater than 0.\"\n        )\n\n    # Validate marks limit\n    if marks > max_marks:\n        frappe.throw(\n            f\"Row {row.idx}: Marks Obtained cannot exceed Maximum Marks.\"\n        )\n\n    # Calculate totals\n    total_marks += marks\n    maximum_marks += max_marks\n\n\n# Set calculated fields\ndoc.custom_total_marks = total_marks\ndoc.custom_maximum_marks = maximum_marks\n\n# Calculate percentage\nif maximum_marks > 0:\n    doc.percentage = round(\n        (total_marks / maximum_marks) * 100, 2\n    )\nelse:\n    doc.percentage = 0",
+  "script_type": "DocType Event"
+ }
+]

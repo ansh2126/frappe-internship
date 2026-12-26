@@ -262,9 +262,27 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
 fixtures = [
-    "Client Script",
-    "Custom Field"
+    {
+        "dt": "Client Script",
+        "filters": [["dt", "=", "Students"]]
+    },
+    {
+        "dt": "Custom Field",
+        "filters": [["dt", "in", ["Students", "Student Subject"]]]
+    },
+    {
+        "dt": "Server Script",
+        "filters": [["reference_doctype", "=", "Students"]]
+    },
+    {
+        "dt": "Print Format",
+        "filters": [
+            ["doc_type", "=", "Students"],
+            ["custom_format", "=", 1]
+        ]
+    }
 ]
 
 doc_events = {
